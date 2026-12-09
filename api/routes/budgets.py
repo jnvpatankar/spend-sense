@@ -7,6 +7,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from api.events import broker
 from api.schemas import BudgetStatusOut, BudgetUpsertRequest
 from api.services import compute_budget_statuses, get_or_create_user, resolve_target_month
 from config import CATEGORIES
@@ -58,6 +59,7 @@ def upsert_budget(
         budget.monthly_limit = payload.monthly_limit
 
     db.commit()
+    broker.publish("dashboard_update", {"reason": "budget_updated", "user_id": payload.user_id})
     active_month, _ = resolve_target_month(db, payload.user_id, month)
     statuses = compute_budget_statuses(db=db, user_id=payload.user_id, month=active_month)
     for status in statuses:

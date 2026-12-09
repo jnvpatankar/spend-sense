@@ -17,7 +17,7 @@ SpendSense turns pasted Indian bank/UPI SMS messages and uploaded UPI payment sc
 - **Cross-Source Duplicate Detection (`db/dedup.py`)**: Matches payments arriving as both SMS and screenshot on `txn_ref` (UPI Ref / Transaction ID) or `(amount + date + merchant)`.
 - **Anomaly Detection (`anomaly/detector.py`)**: Combines per-category z-score/median multiples and `IsolationForest` to generate readable alerts such as *"This spend is 4x your usual shopping transaction"*.
 - **Monthly Budgets & 80% Alerts**: Set monthly limits per category with automatic warnings at 80% usage and alerts at 100%.
-- **Interactive Dashboard & CSV Export**: Built with Streamlit + Plotly (`ui/app.py`) backed by FastAPI (`api/main.py`) and SQLite (`db/`).
+- **Real-Time Web Dashboard & CSV Export (`frontend/` + `api/events.py`)**: Clean responsive HTML/CSS/JS single-page app served directly by FastAPI with Server-Sent Events (`GET /events`) for instant live updates across charts (Plotly.js), anomaly alerts, budget progress bars, transactions, and dark/light mode.
 
 ---
 
@@ -78,18 +78,12 @@ pip install -r requirements.txt
 pytest
 ```
 
-### 3. Start the FastAPI backend
+### 3. Start the SpendSense Web App (FastAPI + Real-Time HTML/CSS/JS UI)
 ```bash
 uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
 ```
-API docs are available at `http://127.0.0.1:8000/docs`.
-
-### 4. Start the Streamlit frontend (in a second terminal)
-```bash
-source .venv/bin/activate
-streamlit run ui/app.py --server.port 8501
-```
-Open `http://localhost:8501` in your browser, and click **Load 60 Sample SMS & Budgets** in the sidebar to explore immediately.
+- **Web App**: http://127.0.0.1:8000 (click **Load 60 Sample SMS** in the header to explore immediately)
+- **Swagger API Docs**: http://127.0.0.1:8000/docs
 
 ---
 

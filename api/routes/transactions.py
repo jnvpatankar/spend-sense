@@ -9,10 +9,11 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import StreamingResponse
+from fastapi.responses import PlainTextResponse, StreamingResponse
 from sqlalchemy.orm import Session
 
 from anomaly.detector import evaluate_user_anomalies
+from api.events import broker
 from api.schemas import CategoryCorrectionRequest, IngestResponse, SMSIngestRequest, TransactionOut
 from api.services import get_or_create_user, ingest_parsed_transactions
 from categorizer.service import CategorizerService
@@ -48,6 +49,8 @@ def ingest_sms(payload: SMSIngestRequest, db: Session = Depends(get_db)) -> Inge
         categorizer=_CATEGORIZER,
         keep_raw_text=keep_raw,
     )
+    if inserted:
+        broker.publish("dashboard_update", {"reason": "sms_ingest", "user_id": payload.user_id})
 
     return IngestResponse(
         inserted_count=len(inserted),
@@ -86,6 +89,8 @@ async def ingest_screenshot(
         categorizer=_CATEGORIZER,
         keep_raw_text=keep_raw,
     )
+    if inserted:
+        broker.publish("dashboard_update", {"reason": "screenshot_ingest", "user_id": user_id})
 
     return IngestResponse(
         inserted_count=len(inserted),
@@ -156,6 +161,7 @@ def update_transaction_category(
 
     evaluate_user_anomalies(db, tx.user_id)
     db.refresh(tx)
+    broker.publish("dashboard_update", {"reason": "category_updated", "user_id": tx.user_id})
     return TransactionOut.model_validate(tx)
 
 
@@ -169,6 +175,7 @@ def delete_transaction(transaction_id: int, db: Session = Depends(get_db)) -> di
     db.delete(tx)
     db.commit()
     evaluate_user_anomalies(db, user_id)
+    broker.publish("dashboard_update", {"reason": "transaction_deleted", "user_id": user_id})
     return {"status": "deleted"}
 
 
@@ -265,6 +272,7 @@ def seed_demo_data(user_id: int = 1, db: Session = Depends(get_db)) -> IngestRes
         categorizer=_CATEGORIZER,
         keep_raw_text=False,
     )
+    broker.publish("dashboard_update", {"reason": "demo_seed", "user_id": user_id})
     return IngestResponse(
         inserted_count=len(inserted),
         duplicate_count=duplicates,
@@ -273,4 +281,11 @@ def seed_demo_data(user_id: int = 1, db: Session = Depends(get_db)) -> IngestRes
         anomalies_flagged=[TransactionOut.model_validate(tx) for tx in new_anomalies],
         budget_alerts=budget_alerts,
     )
+
+
+@router.get("/sample-sms", response_class=PlainTextResponse)
+def get_sample_sms_batch() -> PlainTextResponse:
+    """Return sample bank/UPI SMS batch text for one-click UI testing."""
+    sample_path = Path(BASE_DIR) / "data" / "sample_sms.txt"
+    return PlainTextResponse(sample_path.read_text(encoding="utf-8"))
 

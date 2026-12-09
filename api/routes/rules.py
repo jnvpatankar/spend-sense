@@ -5,6 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from api.events import broker
 from api.schemas import MerchantRuleCreate, MerchantRuleOut
 from categorizer.service import CategorizerService
 from config import CATEGORIES
@@ -39,6 +40,7 @@ def create_or_update_rule(
         category=payload.category,
         update_existing_transactions=True,
     )
+    broker.publish("dashboard_update", {"reason": "rule_updated"})
     return MerchantRuleOut.model_validate(rule)
 
 
@@ -50,5 +52,6 @@ def delete_rule(rule_id: int, db: Session = Depends(get_db)) -> dict[str, str]:
         raise HTTPException(status_code=404, detail="Merchant rule not found.")
     db.delete(rule)
     db.commit()
+    broker.publish("dashboard_update", {"reason": "rule_deleted"})
     return {"status": "deleted"}
 

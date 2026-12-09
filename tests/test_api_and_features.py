@@ -162,3 +162,23 @@ def test_demo_seed_endpoint(client: TestClient) -> None:
     assert dash["transaction_count"] == 60
     assert len(dash["budgets"]) == 6
 
+
+def test_realtime_html_css_js_frontend_served(client: TestClient) -> None:
+    index_res = client.get("/")
+    assert index_res.status_code == 200
+    assert "SpendSense" in index_res.text
+    assert "/static/app.js" in index_res.text
+
+    css_res = client.get("/static/styles.css")
+    assert css_res.status_code == 200
+    assert "--primary" in css_res.text
+
+    js_res = client.get("/static/app.js")
+    assert js_res.status_code == 200
+    assert "EventSource" in js_res.text
+
+    sample_res = client.get("/sample-sms")
+    assert sample_res.status_code == 200
+    assert "HDFC Bank" in sample_res.text
+
+
