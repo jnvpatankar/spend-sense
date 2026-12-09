@@ -34,7 +34,8 @@ SpendSense turns pasted Indian bank/UPI SMS messages and uploaded UPI payment sc
 ```text
 .
 ├── api/
-│   ├── main.py              # FastAPI app entry point
+│   ├── main.py              # FastAPI app entry point (serves API + frontend)
+│   ├── events.py            # Async SSE broker for live UI updates
 │   ├── schemas.py           # Pydantic request/response schemas
 │   ├── services.py          # Ingestion, dashboard aggregation, budgets
 │   └── routes/              # transactions, dashboard, budgets, rules
@@ -48,12 +49,14 @@ SpendSense turns pasted Indian bank/UPI SMS messages and uploaded UPI payment sc
 │   ├── database.py          # SQLAlchemy engine & session management
 │   ├── dedup.py             # SMS/screenshot duplicate detection
 │   └── models.py            # User, Transaction, MerchantRule, Budget
+├── frontend/
+│   ├── index.html           # Single-page web app shell
+│   ├── styles.css           # Responsive theme (light & dark mode)
+│   └── app.js               # Live SSE client, Plotly charts & forms
 ├── parsers/
 │   ├── models.py            # ParsedTransaction dataclass
 │   ├── sms.py               # Multi-bank + bulk SMS parser
 │   └── ocr.py               # Image preprocessing + EasyOCR UPI parser
-├── ui/
-│   └── app.py               # Streamlit + Plotly dashboard
 ├── data/
 │   ├── sample_sms.json      # 60 labeled anonymized SMS test cases
 │   └── sample_sms.txt       # Batch paste demo file
@@ -89,22 +92,19 @@ uvicorn api.main:app --host 127.0.0.1 --port 8000 --reload
 
 ## Deployment Notes
 
-### Option A: Render (Backend + Frontend Services)
-1. **FastAPI Web Service**:
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
-   - Optional persistent disk mounted at `/data` with `SPENDSENSE_DB_URL=sqlite:////data/spendsense.db`.
-2. **Streamlit Web Service**:
-   - Build Command: `pip install -r requirements.txt`
-   - Start Command: `streamlit run ui/app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`
-   - Environment variable: `SPENDSENSE_API_URL=https://<your-fastapi-service>.onrender.com`
+Because FastAPI serves both the REST/SSE backend and the `frontend/` HTML/CSS/JS app on a single port, only **one** web service is needed.
+
+### Option A: Render (Single Web Service)
+1. Create a Python **Web Service** connected to your repository:
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+2. *(Optional)* Mount a persistent disk at `/data` and set `SPENDSENSE_DB_URL=sqlite:////data/spendsense.db`.
 
 ### Option B: Hugging Face Spaces (Docker Space)
 1. Create a **Docker** Space with exposed port `7860`.
-2. Start Uvicorn on `127.0.0.1:8000` in the background and Streamlit on `0.0.0.0:7860` (`--server.headless true`) in a lightweight startup script:
+2. Start the unified FastAPI + HTML/CSS/JS app in your `Dockerfile` / startup command:
    ```bash
-   uvicorn api.main:app --host 127.0.0.1 --port 8000 &
-   streamlit run ui/app.py --server.port 7860 --server.address 0.0.0.0 --server.headless true
+   uvicorn api.main:app --host 0.0.0.0 --port 7860
    ```
 3. Note: First OCR call downloads EasyOCR English weights (~100 MB); on free-tier CPU Spaces, pre-download weights in the `Dockerfile` or allow ~10–15 seconds on the first screenshot upload.
 
