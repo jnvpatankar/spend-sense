@@ -1,0 +1,783 @@
+[
+  {
+    "id": 1,
+    "bank": "HDFC",
+    "sms": "Sent Rs.450.00 From HDFC Bank A/C *1234 To Swiggy On 14-11-24 Ref 431987654321. Not You? Call 18002586161",
+    "expected": {
+      "amount": 450.0,
+      "type": "debit",
+      "merchant": "Swiggy",
+      "date": "2024-11-14",
+      "account_last4": "1234",
+      "txn_ref": "431987654321"
+    }
+  },
+  {
+    "id": 2,
+    "bank": "HDFC",
+    "sms": "Amt Sent Rs.1,250.00 From HDFC Bank A/C x5678 To ZOMATO MEDIA On 05/11/2024 Ref 431011223344",
+    "expected": {
+      "amount": 1250.0,
+      "type": "debit",
+      "merchant": "ZOMATO MEDIA",
+      "date": "2024-11-05",
+      "account_last4": "5678",
+      "txn_ref": "431011223344"
+    }
+  },
+  {
+    "id": 3,
+    "bank": "HDFC",
+    "sms": "Rs. 899.00 debited from a/c **4321 on 12-11-24 to VPA uber@okhdfcbank (UPI Ref No 431234567890).",
+    "expected": {
+      "amount": 899.0,
+      "type": "debit",
+      "merchant": "Uber",
+      "date": "2024-11-12",
+      "account_last4": "4321",
+      "txn_ref": "431234567890"
+    }
+  },
+  {
+    "id": 4,
+    "bank": "HDFC",
+    "sms": "INR 2,499.00 spent on HDFC Bank Card x9012 at AMAZON.IN on 2024-11-10 14:22:10.",
+    "expected": {
+      "amount": 2499.0,
+      "type": "debit",
+      "merchant": "AMAZON.IN",
+      "date": "2024-11-10",
+      "account_last4": "9012",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 5,
+    "bank": "HDFC",
+    "sms": "HDFC Bank: Rs.15,000.00 credited to a/c **1234 on 01-11-24 by a/c linked to VPA rahul.sharma@okicici (UPI Ref No 430112233445).",
+    "expected": {
+      "amount": 15000.0,
+      "type": "credit",
+      "merchant": "Rahul Sharma",
+      "date": "2024-11-01",
+      "account_last4": "1234",
+      "txn_ref": "430112233445"
+    }
+  },
+  {
+    "id": 6,
+    "bank": "HDFC",
+    "sms": "Update: INR 85,000.00 deposited in HDFC Bank A/c XX1234 on 01-11-24 for NEFT Cr-SBIN0001234-ACME TECH PVT LTD.",
+    "expected": {
+      "amount": 85000.0,
+      "type": "credit",
+      "merchant": "ACME TECH PVT LTD",
+      "date": "2024-11-01",
+      "account_last4": "1234",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 7,
+    "bank": "HDFC",
+    "sms": "Alert: You've spent Rs.349 on HDFC Bank Credit Card ending 6543 at NETFLIX on 08-11-24.",
+    "expected": {
+      "amount": 349.0,
+      "type": "debit",
+      "merchant": "NETFLIX",
+      "date": "2024-11-08",
+      "account_last4": "6543",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 8,
+    "bank": "HDFC",
+    "sms": "Sent Rs.180.50 From HDFC Bank A/C *1234 To Blue Tokai Coffee On 16-11-24 Ref 432198765001.",
+    "expected": {
+      "amount": 180.5,
+      "type": "debit",
+      "merchant": "Blue Tokai Coffee",
+      "date": "2024-11-16",
+      "account_last4": "1234",
+      "txn_ref": "432198765001"
+    }
+  },
+  {
+    "id": 9,
+    "bank": "HDFC",
+    "sms": "Rs.22,000.00 debited from HDFC Bank A/c **1234 on 05-11-24 to VPA suresh.landlord@ybl (UPI Ref No 431055667788).",
+    "expected": {
+      "amount": 22000.0,
+      "type": "debit",
+      "merchant": "Suresh Landlord",
+      "date": "2024-11-05",
+      "account_last4": "1234",
+      "txn_ref": "431055667788"
+    }
+  },
+  {
+    "id": 10,
+    "bank": "HDFC",
+    "sms": "INR 799.00 spent on HDFC Bank Card x6543 at ACT FIBERNET on 07-11-24.",
+    "expected": {
+      "amount": 799.0,
+      "type": "debit",
+      "merchant": "ACT FIBERNET",
+      "date": "2024-11-07",
+      "account_last4": "6543",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 11,
+    "bank": "HDFC",
+    "sms": "Rs.650.00 credited to HDFC Bank A/c **4321 on 19-11-24 from Myntra Refund. Ref 432488776611.",
+    "expected": {
+      "amount": 650.0,
+      "type": "credit",
+      "merchant": "Myntra Refund",
+      "date": "2024-11-19",
+      "account_last4": "4321",
+      "txn_ref": "432488776611"
+    }
+  },
+  {
+    "id": 12,
+    "bank": "HDFC",
+    "sms": "Sent Rs.95.00 From HDFC Bank A/C *5678 To Namma Metro On 20-11-24 Ref 432511229900.",
+    "expected": {
+      "amount": 95.0,
+      "type": "debit",
+      "merchant": "Namma Metro",
+      "date": "2024-11-20",
+      "account_last4": "5678",
+      "txn_ref": "432511229900"
+    }
+  },
+  {
+    "id": 13,
+    "bank": "SBI",
+    "sms": "Dear UPI user A/C X1234 debited by 320.0 on date 15Nov24 trf to Blinkit Refno 432011223344. If not u? call 1800111109. -SBI",
+    "expected": {
+      "amount": 320.0,
+      "type": "debit",
+      "merchant": "Blinkit",
+      "date": "2024-11-15",
+      "account_last4": "1234",
+      "txn_ref": "432011223344"
+    }
+  },
+  {
+    "id": 14,
+    "bank": "SBI",
+    "sms": "Dear SBI User, your A/c X5678-credited by Rs.5,000 on 10Nov24 transfer from ANANYA VERMA Ref No 431512345678 -SBI",
+    "expected": {
+      "amount": 5000.0,
+      "type": "credit",
+      "merchant": "ANANYA VERMA",
+      "date": "2024-11-10",
+      "account_last4": "5678",
+      "txn_ref": "431512345678"
+    }
+  },
+  {
+    "id": 15,
+    "bank": "SBI",
+    "sms": "Rs 650.00 debited from A/c XX4321 on 18-11-24 to BigBasket via UPI Ref 432398765432. -SBI",
+    "expected": {
+      "amount": 650.0,
+      "type": "debit",
+      "merchant": "BigBasket",
+      "date": "2024-11-18",
+      "account_last4": "4321",
+      "txn_ref": "432398765432"
+    }
+  },
+  {
+    "id": 16,
+    "bank": "SBI",
+    "sms": "Dear SBI Cardholder, Rs 2,199.00 spent on your SBI Credit Card ending 7788 at FLIPKART on 14/11/24.",
+    "expected": {
+      "amount": 2199.0,
+      "type": "debit",
+      "merchant": "FLIPKART",
+      "date": "2024-11-14",
+      "account_last4": "7788",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 17,
+    "bank": "SBI",
+    "sms": "Dear UPI user A/C X9012 debited by 145.50 on date 16Nov24 trf to Rapido Auto Refno 432144556677. -SBI",
+    "expected": {
+      "amount": 145.5,
+      "type": "debit",
+      "merchant": "Rapido Auto",
+      "date": "2024-11-16",
+      "account_last4": "9012",
+      "txn_ref": "432144556677"
+    }
+  },
+  {
+    "id": 18,
+    "bank": "SBI",
+    "sms": "Your A/C XXXXX9012 has a debit by transfer of Rs 1,500.00 on 12/11/24. Avl Bal Rs 24,310.50 -SBI",
+    "expected": {
+      "amount": 1500.0,
+      "type": "debit",
+      "merchant": "Bank Transfer",
+      "date": "2024-11-12",
+      "account_last4": "9012",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 19,
+    "bank": "SBI",
+    "sms": "Rs 3,000.00 withdrawn from SBI ATM using Card XX7788 on 09-11-24. Avl Bal Rs 18,200.00 -SBI",
+    "expected": {
+      "amount": 3000.0,
+      "type": "debit",
+      "merchant": "ATM Withdrawal",
+      "date": "2024-11-09",
+      "account_last4": "7788",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 20,
+    "bank": "SBI",
+    "sms": "Dear UPI user A/C X1234 debited by 1,890.00 on date 17Nov24 trf to BESCOM BILLPAY Refno 432277889900. -SBI",
+    "expected": {
+      "amount": 1890.0,
+      "type": "debit",
+      "merchant": "BESCOM BILLPAY",
+      "date": "2024-11-17",
+      "account_last4": "1234",
+      "txn_ref": "432277889900"
+    }
+  },
+  {
+    "id": 21,
+    "bank": "SBI",
+    "sms": "Dear SBI User, your A/c X4321-credited by Rs.1,200.00 on 19Nov24 transfer from SWIGGY REFUND Ref No 432400112233 -SBI",
+    "expected": {
+      "amount": 1200.0,
+      "type": "credit",
+      "merchant": "SWIGGY REFUND",
+      "date": "2024-11-19",
+      "account_last4": "4321",
+      "txn_ref": "432400112233"
+    }
+  },
+  {
+    "id": 22,
+    "bank": "SBI",
+    "sms": "Dear SBI Cardholder, Rs 599.00 spent on your SBI Credit Card ending 7788 at PVR CINEMAS on 11/11/24.",
+    "expected": {
+      "amount": 599.0,
+      "type": "debit",
+      "merchant": "PVR CINEMAS",
+      "date": "2024-11-11",
+      "account_last4": "7788",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 23,
+    "bank": "ICICI",
+    "sms": "ICICI Bank Acct XX1234 debited for Rs 780.00 on 11-Nov-24; ZEPTONOW credited. UPI:431655443322. Call 18002662 for dispute.",
+    "expected": {
+      "amount": 780.0,
+      "type": "debit",
+      "merchant": "ZEPTONOW",
+      "date": "2024-11-11",
+      "account_last4": "1234",
+      "txn_ref": "431655443322"
+    }
+  },
+  {
+    "id": 24,
+    "bank": "ICICI",
+    "sms": "ICICI Bank Acct XX4567 credited with Rs 3,200.00 on 16-Nov-24 from VPA priya.nair@okaxis. UPI:432166778899.",
+    "expected": {
+      "amount": 3200.0,
+      "type": "credit",
+      "merchant": "Priya Nair",
+      "date": "2024-11-16",
+      "account_last4": "4567",
+      "txn_ref": "432166778899"
+    }
+  },
+  {
+    "id": 25,
+    "bank": "ICICI",
+    "sms": "INR 1,450.00 spent using ICICI Bank Card XX3344 on 13-Nov-24 on BookMyShow. Avl Limit: INR 85,550.00.",
+    "expected": {
+      "amount": 1450.0,
+      "type": "debit",
+      "merchant": "BookMyShow",
+      "date": "2024-11-13",
+      "account_last4": "3344",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 26,
+    "bank": "ICICI",
+    "sms": "Dear Customer, Acct XX8901 is debited with INR 4,500.00 on 09-Nov-24 towards AIRTEL POSTPAID. Info: BIL/00012345.",
+    "expected": {
+      "amount": 4500.0,
+      "type": "debit",
+      "merchant": "AIRTEL POSTPAID",
+      "date": "2024-11-09",
+      "account_last4": "8901",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 27,
+    "bank": "ICICI",
+    "sms": "Acct XX2211 credited with INR 75,000.00 on 01-Nov-24. Info: NEFT-INFOSYS LTD SALARY.",
+    "expected": {
+      "amount": 75000.0,
+      "type": "credit",
+      "merchant": "INFOSYS LTD SALARY",
+      "date": "2024-11-01",
+      "account_last4": "2211",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 28,
+    "bank": "ICICI",
+    "sms": "ICICI Bank Acct XX1234 debited for Rs 260.00 on 15-Nov-24; OLA CABS credited. UPI:432033445566.",
+    "expected": {
+      "amount": 260.0,
+      "type": "debit",
+      "merchant": "OLA CABS",
+      "date": "2024-11-15",
+      "account_last4": "1234",
+      "txn_ref": "432033445566"
+    }
+  },
+  {
+    "id": 29,
+    "bank": "ICICI",
+    "sms": "INR 3,899.00 spent using ICICI Bank Card XX3344 on 18-Nov-24 at AJIO RETAIL. Avl Limit: INR 81,651.00.",
+    "expected": {
+      "amount": 3899.0,
+      "type": "debit",
+      "merchant": "AJIO RETAIL",
+      "date": "2024-11-18",
+      "account_last4": "3344",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 30,
+    "bank": "ICICI",
+    "sms": "ICICI Bank Acct XX8901 debited for Rs 499.00 on 12-Nov-24; HOTSTAR credited. UPI:431722334455.",
+    "expected": {
+      "amount": 499.0,
+      "type": "debit",
+      "merchant": "HOTSTAR",
+      "date": "2024-11-12",
+      "account_last4": "8901",
+      "txn_ref": "431722334455"
+    }
+  },
+  {
+    "id": 31,
+    "bank": "ICICI",
+    "sms": "Dear Customer, Acct XX4567 is debited with INR 18,500.00 on 03-Nov-24 towards NOBROKER RENT.",
+    "expected": {
+      "amount": 18500.0,
+      "type": "debit",
+      "merchant": "NOBROKER RENT",
+      "date": "2024-11-03",
+      "account_last4": "4567",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 32,
+    "bank": "ICICI",
+    "sms": "ICICI Bank Acct XX2211 credited with Rs 850.00 on 20-Nov-24 from VPA arjun.mehta@oksbi. UPI:432599881122.",
+    "expected": {
+      "amount": 850.0,
+      "type": "credit",
+      "merchant": "Arjun Mehta",
+      "date": "2024-11-20",
+      "account_last4": "2211",
+      "txn_ref": "432599881122"
+    }
+  },
+  {
+    "id": 33,
+    "bank": "AXIS",
+    "sms": "INR 285.00 debited from A/c no. XX6789 on 17-11-24 19:45:12. Info- UPI/P2M/432211223344/CHAI POINT.",
+    "expected": {
+      "amount": 285.0,
+      "type": "debit",
+      "merchant": "CHAI POINT",
+      "date": "2024-11-17",
+      "account_last4": "6789",
+      "txn_ref": "432211223344"
+    }
+  },
+  {
+    "id": 34,
+    "bank": "AXIS",
+    "sms": "INR 12,000.00 debited from A/c no. XX6789 on 05-11-24. Info: UPI/P2A/431099887766/LANDLORD RAMESH.",
+    "expected": {
+      "amount": 12000.0,
+      "type": "debit",
+      "merchant": "LANDLORD RAMESH",
+      "date": "2024-11-05",
+      "account_last4": "6789",
+      "txn_ref": "431099887766"
+    }
+  },
+  {
+    "id": 35,
+    "bank": "AXIS",
+    "sms": "INR 4,999.00 credited to A/c no. XX1122 on 14-11-24. Info: UPI/P2A/431911223344/AMAZON REFUND.",
+    "expected": {
+      "amount": 4999.0,
+      "type": "credit",
+      "merchant": "AMAZON REFUND",
+      "date": "2024-11-14",
+      "account_last4": "1122",
+      "txn_ref": "431911223344"
+    }
+  },
+  {
+    "id": 36,
+    "bank": "AXIS",
+    "sms": "Spent INR 1,850.00 on Axis Bank Credit Card no. XX4455 at MYNTRA on 12-11-24 11:20:05.",
+    "expected": {
+      "amount": 1850.0,
+      "type": "debit",
+      "merchant": "MYNTRA",
+      "date": "2024-11-12",
+      "account_last4": "4455",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 37,
+    "bank": "AXIS",
+    "sms": "Rs.640.00 was spent on your Axis Bank Card XX9900 at SHELL PETROL on 19-11-24.",
+    "expected": {
+      "amount": 640.0,
+      "type": "debit",
+      "merchant": "SHELL PETROL",
+      "date": "2024-11-19",
+      "account_last4": "9900",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 38,
+    "bank": "AXIS",
+    "sms": "INR 920.00 debited from A/c no. XX6789 on 18-11-24. Info- UPI/P2M/432312349876/DOMINOS PIZZA.",
+    "expected": {
+      "amount": 920.0,
+      "type": "debit",
+      "merchant": "DOMINOS PIZZA",
+      "date": "2024-11-18",
+      "account_last4": "6789",
+      "txn_ref": "432312349876"
+    }
+  },
+  {
+    "id": 39,
+    "bank": "AXIS",
+    "sms": "INR 1,350.00 debited from A/c no. XX1122 on 10-11-24. Info- UPI/P2M/431544332211/JIO PREPAID.",
+    "expected": {
+      "amount": 1350.0,
+      "type": "debit",
+      "merchant": "JIO PREPAID",
+      "date": "2024-11-10",
+      "account_last4": "1122",
+      "txn_ref": "431544332211"
+    }
+  },
+  {
+    "id": 40,
+    "bank": "AXIS",
+    "sms": "Spent INR 3,200.00 on Axis Bank Credit Card no. XX4455 at CROMA ELECTRONICS on 15-11-24.",
+    "expected": {
+      "amount": 3200.0,
+      "type": "debit",
+      "merchant": "CROMA ELECTRONICS",
+      "date": "2024-11-15",
+      "account_last4": "4455",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 41,
+    "bank": "AXIS",
+    "sms": "INR 2,100.00 credited to A/c no. XX6789 on 16-11-24. Info: UPI/P2A/432188990011/KAVITA JOSHI.",
+    "expected": {
+      "amount": 2100.0,
+      "type": "credit",
+      "merchant": "KAVITA JOSHI",
+      "date": "2024-11-16",
+      "account_last4": "6789",
+      "txn_ref": "432188990011"
+    }
+  },
+  {
+    "id": 42,
+    "bank": "AXIS",
+    "sms": "INR 410.00 debited from A/c no. XX9900 on 20-11-24. Info- UPI/P2M/432566778899/THIRD WAVE COFFEE.",
+    "expected": {
+      "amount": 410.0,
+      "type": "debit",
+      "merchant": "THIRD WAVE COFFEE",
+      "date": "2024-11-20",
+      "account_last4": "9900",
+      "txn_ref": "432566778899"
+    }
+  },
+  {
+    "id": 43,
+    "bank": "KOTAK",
+    "sms": "Sent Rs.190.00 from Kotak Bank AC X3456 to starbucks@okicici on 18-11-24.UPI Ref 432312345678.",
+    "expected": {
+      "amount": 190.0,
+      "type": "debit",
+      "merchant": "Starbucks",
+      "date": "2024-11-18",
+      "account_last4": "3456",
+      "txn_ref": "432312345678"
+    }
+  },
+  {
+    "id": 44,
+    "bank": "KOTAK",
+    "sms": "Rs.1,120.00 debited from Kotak Bank A/c XX7890 on 15-11-24 via UPI to DMART READY (Ref 432055667788).",
+    "expected": {
+      "amount": 1120.0,
+      "type": "debit",
+      "merchant": "DMART READY",
+      "date": "2024-11-15",
+      "account_last4": "7890",
+      "txn_ref": "432055667788"
+    }
+  },
+  {
+    "id": 45,
+    "bank": "KOTAK",
+    "sms": "Received Rs.2,500.00 in your Kotak Bank AC X3456 from rohan.kumar@ybl on 14-11-24. UPI Ref: 431944556677.",
+    "expected": {
+      "amount": 2500.0,
+      "type": "credit",
+      "merchant": "Rohan Kumar",
+      "date": "2024-11-14",
+      "account_last4": "3456",
+      "txn_ref": "431944556677"
+    }
+  },
+  {
+    "id": 46,
+    "bank": "KOTAK",
+    "sms": "Rs.3,400.00 spent on Kotak Credit Card ending 5566 at DECATHLON on 11-11-24.",
+    "expected": {
+      "amount": 3400.0,
+      "type": "debit",
+      "merchant": "DECATHLON",
+      "date": "2024-11-11",
+      "account_last4": "5566",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 47,
+    "bank": "KOTAK",
+    "sms": "Sent Rs.750.00 from Kotak Bank AC X3456 to indane.gas@okaxis on 08-11-24. UPI Ref 431311223344.",
+    "expected": {
+      "amount": 750.0,
+      "type": "debit",
+      "merchant": "Indane Gas",
+      "date": "2024-11-08",
+      "account_last4": "3456",
+      "txn_ref": "431311223344"
+    }
+  },
+  {
+    "id": 48,
+    "bank": "KOTAK",
+    "sms": "Rs.520.00 debited from Kotak Bank A/c XX7890 on 17-11-24 via UPI to SWIGGY INSTAMART (Ref 432299001122).",
+    "expected": {
+      "amount": 520.0,
+      "type": "debit",
+      "merchant": "SWIGGY INSTAMART",
+      "date": "2024-11-17",
+      "account_last4": "7890",
+      "txn_ref": "432299001122"
+    }
+  },
+  {
+    "id": 49,
+    "bank": "KOTAK",
+    "sms": "Received Rs.4,000.00 in your Kotak Bank AC X7890 from neha.kapoor@okhdfcbank on 19-11-24. UPI Ref: 432455667788.",
+    "expected": {
+      "amount": 4000.0,
+      "type": "credit",
+      "merchant": "Neha Kapoor",
+      "date": "2024-11-19",
+      "account_last4": "7890",
+      "txn_ref": "432455667788"
+    }
+  },
+  {
+    "id": 50,
+    "bank": "KOTAK",
+    "sms": "Rs.249.00 spent on Kotak Credit Card ending 5566 at YOUTUBE PREMIUM on 06-11-24.",
+    "expected": {
+      "amount": 249.0,
+      "type": "debit",
+      "merchant": "YOUTUBE PREMIUM",
+      "date": "2024-11-06",
+      "account_last4": "5566",
+      "txn_ref": null
+    }
+  },
+  {
+    "id": 51,
+    "bank": "UPI",
+    "sms": "Rs 150 paid to Rapido via Google Pay UPI. Ref No: 432411223344 on 19-11-24 from A/c XX8811.",
+    "expected": {
+      "amount": 150.0,
+      "type": "debit",
+      "merchant": "Rapido",
+      "date": "2024-11-19",
+      "account_last4": "8811",
+      "txn_ref": "432411223344"
+    }
+  },
+  {
+    "id": 52,
+    "bank": "UPI",
+    "sms": "Paid Rs. 540.00 to Nykaa using PhonePe UPI from A/c *2233 on 18 Nov 2024. UPI Ref 432388776655.",
+    "expected": {
+      "amount": 540.0,
+      "type": "debit",
+      "merchant": "Nykaa",
+      "date": "2024-11-18",
+      "account_last4": "2233",
+      "txn_ref": "432388776655"
+    }
+  },
+  {
+    "id": 53,
+    "bank": "UPI",
+    "sms": "You have paid Rs.99.00 to IRCTC via Paytm UPI. Order/Ref: 432100998877 dated 16-11-2024. A/c XX4411.",
+    "expected": {
+      "amount": 99.0,
+      "type": "debit",
+      "merchant": "IRCTC",
+      "date": "2024-11-16",
+      "account_last4": "4411",
+      "txn_ref": "432100998877"
+    }
+  },
+  {
+    "id": 54,
+    "bank": "UPI",
+    "sms": "Rs 450.00 debited from A/c XX7711 on 17-11-24 to VPA blue.tokai@paytm. UPI Ref 432299887766.",
+    "expected": {
+      "amount": 450.0,
+      "type": "debit",
+      "merchant": "Blue Tokai",
+      "date": "2024-11-17",
+      "account_last4": "7711",
+      "txn_ref": "432299887766"
+    }
+  },
+  {
+    "id": 55,
+    "bank": "UPI",
+    "sms": "Your A/c XX3399 is credited by Rs.1,000.00 on 15/11/2024 towards Cashback from Cred. Ref 432077665544.",
+    "expected": {
+      "amount": 1000.0,
+      "type": "credit",
+      "merchant": "Cred",
+      "date": "2024-11-15",
+      "account_last4": "3399",
+      "txn_ref": "432077665544"
+    }
+  },
+  {
+    "id": 56,
+    "bank": "UPI",
+    "sms": "Rs. 2,800 debited from a/c **6655 on 10-11-2024 towards Bescom Electricity Bill. Ref 431500112233.",
+    "expected": {
+      "amount": 2800.0,
+      "type": "debit",
+      "merchant": "Bescom Electricity Bill",
+      "date": "2024-11-10",
+      "account_last4": "6655",
+      "txn_ref": "431500112233"
+    }
+  },
+  {
+    "id": 57,
+    "bank": "UPI",
+    "sms": "INR 600.00 debited via UPI from A/c 9988 to metro.card@okaxis on 18-11-24. Ref: 432355443322.",
+    "expected": {
+      "amount": 600.0,
+      "type": "debit",
+      "merchant": "Metro Card",
+      "date": "2024-11-18",
+      "account_last4": "9988",
+      "txn_ref": "432355443322"
+    }
+  },
+  {
+    "id": 58,
+    "bank": "UPI",
+    "sms": "Dear customer, Rs.299.00 debited from A/c XX5544 on 12-11-24 for Spotify India. UPI Ref 431711223344.",
+    "expected": {
+      "amount": 299.0,
+      "type": "debit",
+      "merchant": "Spotify India",
+      "date": "2024-11-12",
+      "account_last4": "5544",
+      "txn_ref": "431711223344"
+    }
+  },
+  {
+    "id": 59,
+    "bank": "UPI",
+    "sms": "Paid ₹1,650.00 to IndiGo Airlines via BHIM UPI from A/c XX1020 on 13-11-24. UPI Ref 431877665544.",
+    "expected": {
+      "amount": 1650.0,
+      "type": "debit",
+      "merchant": "IndiGo Airlines",
+      "date": "2024-11-13",
+      "account_last4": "1020",
+      "txn_ref": "431877665544"
+    }
+  },
+  {
+    "id": 60,
+    "bank": "UPI",
+    "sms": "Your A/c XX3399 is credited with Rs.425.00 on 20-11-24 from Zomato Order Refund via UPI Ref 432522334455.",
+    "expected": {
+      "amount": 425.0,
+      "type": "credit",
+      "merchant": "Zomato Order Refund",
+      "date": "2024-11-20",
+      "account_last4": "3399",
+      "txn_ref": "432522334455"
+    }
+  }
+]
+

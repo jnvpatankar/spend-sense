@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Local SQLite database & artifacts
+*.db
+*.sqlite
+*.sqlite3
+models/*.joblib
+.env
+
+# OS
+.DS_Store
+
